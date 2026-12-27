@@ -1,0 +1,10 @@
+# Generated Python/ROS artifacts
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+build/
+devel/
+install/
+logs/
+.venv/
+.DS_Store

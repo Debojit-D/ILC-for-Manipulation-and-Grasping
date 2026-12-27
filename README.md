@@ -1,123 +1,41 @@
-### 🛠️ **Updated README for Your GitHub Repository**  
+# Geometric ILC Transfer for Robotic Manipulation
 
----
+Research code for iterative learning control (ILC) under unknown resistance, with geometric reuse of learned inputs for related manipulation trajectories.
 
-# 🚀 **Iterative Learning for Manipulation and Grasping Against Unknown Resistance Fields**  
-**Generalizable to Arbitrary Trajectories**  
+The project uses two distinct experimental control architectures:
 
-This repository contains the implementation and supporting resources for the research paper:  
-**"Iterative Learning for Manipulation and Grasping Against Unknown Resistance Fields that is Generalizable to Arbitrary Trajectories"**.  
+- **Serial manipulation / cutting:** a virtual-system reference-generation approach, implemented with OpenMANIPULATOR-X and a ROS 1 trajectory interface.
+- **Two-finger grasped-object manipulation:** object-level force learning and geometric transfer, with visual/proprioceptive feedback and an EKF implementation.
 
----
+This repository consolidates the historical code from the two hardware systems and their supporting ROS controllers. The experimental scripts are preserved as research artifacts rather than presented as a fully validated, turnkey deployment.
 
-## 📚 **About the Project**  
+## Repository layout
 
-This project presents a novel **Iterative Learning Control (ILC)** framework designed to enable robotic manipulators to adapt and generalize control strategies across **unknown resistance fields** and **arbitrary trajectories**.  
+| Path | Contents |
+| --- | --- |
+| `experiments/cutting/open_manipulator/` | Cutting-related ILC scripts, force estimation and historical transfer variants |
+| `experiments/kuka/` | Earlier KUKA ILC prototype (not identified as the reported cutting hardware) |
+| `grasp/` | Two-finger ROS package: ILC, geometric transfer, motor control, camera and EKF scripts |
+| `advanced_robotics_control/` | Manipulator-X gravity compensation and impedance-control ROS package |
+| `open_manipulator_controllers/` | Original custom ROS controllers |
+| `analysis/legacy/` | Historical notebooks, plots and available data |
+| `simulation/` | Reserved for standalone numerical validation |
+| `legacy/` | Earlier motion examples, variant scripts, placeholders and unrelated trials |
+| `docs/source_manifest.csv` | Original repository, commit, path and blob hash for relocated/imported files |
 
-Key contributions include:  
-- 📊 **Direct and Safe Deployment:** No prior training required in simulations or hardware setups.  
-- ⚡ **Rapid Learning:** Adaptation to new trajectories in just a few trials.  
-- 💻 **Computational Simplicity:** Optimized for edge-device deployments.  
-- 🤖 **Generalization Framework:** Transfer learned behaviors to new, unseen trajectories without extensive re-learning.  
+The original ROBOTIS submodules are pinned and retained at the repository root for ROS/catkin compatibility.
 
-### 🔑 **Core Components**
-1. **Virtual System Integration:** Maps nonlinear robot dynamics into a linear virtual system.  
-2. **Generalizable Learning:** Transfers learned control policies across arbitrary trajectories.  
-3. **Trajectory Basis Learning:** Builds foundational trajectory knowledge to enable generalization.  
-4. **Safety Mechanisms:** Prevents damage during unexpected resistance encounters.  
+## Getting started
 
----
+Clone the repository including its submodules. The original source layout is a catkin source tree, so use a dedicated ROS 1 workspace:
 
-## 🤖 **Applications**
-1. **Material Cutting with Unknown Resistance:**  
-   - Robot learns resistance characteristics of different materials (e.g., banana, cucumber).  
-   - Demonstrates safe adaptation and halting upon encountering unexpected resistance.  
-
-2. **Object Grasping with Unknown Properties:**  
-   - Grasps objects with unknown mass and inertia properties.  
-   - Transfers learned behaviors across arbitrary trajectories.  
-
----
-
-## 📂 **Repository Structure**
-```plaintext
-ManipulatorX_ws/src
-├── open_manipulator          # Submodule: OpenMANIPULATOR framework
-├── open_manipulator_controls # Submodule: Control scripts for manipulator
-├── open_manipulator_dependencies # Submodule: Dependencies for manipulator
-├── open_manipulator_msgs     # Submodule: ROS message definitions
-├── open_manipulator_simulations # Submodule: Simulation environments
-├── Trial_Codes              # Experimental and test scripts
-├── README.md                # This file
-└── CMakeLists.txt           # Build configuration
+```bash
+mkdir -p ~/ilc_ws
+git clone --recurse-submodules https://github.com/Debojit-D/ILC-for-Manipulation-and-Grasping.git ~/ilc_ws/src
 ```
 
----
+See [hardware notes](docs/hardware.md) before building or running any robot code, and [source provenance](docs/provenance.md) for original versions, known limitations, and naming decisions.
 
-## 🛠️ **Setup Instructions**
+**Hardware execution is not validated after this reorganization.** The historical scripts may contain platform-specific paths, dependencies, calibration parameters, and motor commands. Do not execute them on hardware without checking configuration, interfaces, joint limits and safety procedures.
 
-1. **Clone the Repository:**  
-   ```bash
-   git clone --recurse-submodules https://github.com/Debojit-D/ILC-for-Manipulation-and-Grasping.git
-   cd ILC-for-Manipulation-and-Grasping
-   ```
-
-2. **Install Dependencies:**  
-   ```bash
-   sudo apt-get install ros-noetic-desktop-full
-   pip install -r requirements.txt
-   ```
-
-3. **Build the Workspace:**  
-   ```bash
-   cd ManipulatorX_ws
-   catkin_make
-   source devel/setup.bash
-   ```
-
-4. **Run Simulation/Experiments:**  
-   ```bash
-   roslaunch open_manipulator_simulations simulation.launch
-   ```
-
----
-
-## 📊 **Key Results**
-- ✅ Rapid adaptation across new trajectories within 3–4 trials.  
-- ✅ Stable grasp during object manipulation tasks.  
-- ✅ Demonstrated safety during unexpected resistance encounters.  
-- ✅ Efficient deployment on edge devices.  
-
----
-
-## 📖 **Reference Paper**
-**Title:** *Iterative Learning for Manipulation and Grasping Against Unknown Resistance Fields that is Generalizable to Arbitrary Trajectories*  
-**Authors:** Barat S., Suyash Patidar, Debojit Das, Shreyas Kumar, Shail Jadav, Harish J. Palanthandalam Madapusi  
-**Affiliation:** IIT Gandhinagar Robotics Laboratory  
-
-📑 [Read the Full Paper (PDF)](link_to_your_paper_if_public)  
-
----
-
-## 🤝 **Contributing**
-Contributions are welcome! Please open an issue or submit a pull request to contribute to this project.
-
----
-
-## 📫 **Contact**
-- **Debojit Das**  
-- 📧 [debojit.das@iitgn.ac.in](mailto:debojit.das@iitgn.ac.in)  
-- [LinkedIn](#) | [Twitter](#)  
-
----
-
-## 📝 **Acknowledgements**
-This work is supported by:  
-- **Science and Engineering Research Board (SERB)** under grant numbers CRG/2022/005196 and MTR/2021/000225.  
-- **Prime Minister’s Research Fellowship (PMRF)**.  
-
-Special thanks to **IIT Gandhinagar Robotics Laboratory** for providing computational and research support.
-
----
-
-Let me know if you'd like further tweaks or additional sections! 🚀
+The standalone numerical validation, plot redesign and project website will be added separately. No new results or hardware runs are implied by this organization-only revision.
